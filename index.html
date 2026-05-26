@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-uk">
+
+<style>
+
+  .preloader {
+
+    background-color: #00164e !important;
+   
+}
+  section.hero-section {
+    height: 100vh;
+}
+
+.hero-section {
+ 
+    background-color: #002b50 !important;
+     background-size: cover;
+ 
+}
+
+.hero-text h2, .d-flex .listing {
+     color: #fff !important;
+}
+
+.btn::before {
+    content: '';
+    background: #4378fd !important;
+    transition: transform 0.3s cubic-bezier(0.7, 0, 0.2, 1);
+    transform-origin: 100% 50%;
+}
+
+  .wizard-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wizard-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #d4d4d8;
+    background: #ffffff;
+    color: #71717a;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .wizard-dot.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .wizard-step {
+    display: none;
+  }
+  .wizard-step.active {
+    display: block;
+  }
+  .wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .wizard-nav .btn-secondary {
+    background: #334155;
+  }
+  .wizard-nav .btn-next {
+    margin-left: auto;
+  }
+  .wizard-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: -2px;
+    margin-bottom: 8px;
+  }
+  .submit-loader {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+  }
+  .submit-loader-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .submit-spinner {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #93c5fd;
+    border-top-color: #1d4ed8;
+    animation: spin-loader 0.9s linear infinite;
+    flex-shrink: 0;
+  }
+  .submit-loader-title {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 2px;
+  }
+  .submit-loader-text {
+    font-size: 13px;
+    color: #1e40af;
+  }
+  @keyframes spin-loader {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .get-a-quote img {
+    position: absolute;
+    top: -30px;
+    right: 32px;
+    animation: top-bottom 2s infinite;}
+
+</style>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liberty LifeVest</title>
+  <link rel="icon" href="assets/img/heading-img.png">
+  <!-- CSS only -->
+   <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+   <link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
+   <!-- fancybox -->
+   <link rel="stylesheet" href="assets/css/jquery.fancybox.min.css">
+   <!-- Font Awesome 6 -->
+   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+   <link rel="stylesheet" href="assets/font/flaticon_mycollection.css">
+   <!-- style -->
+   <link rel="stylesheet" href="assets/css/style.css">
+   <!-- responsive -->
+   <link rel="stylesheet" href="assets/css/responsive.css"> 
+ </head>
+<body>
+<!-- preloader -->
+<div class="preloader">
+    <div class="loading-text">
+      <span>L</span>
+      <span>O</span>
+      <span>A</span>
+      <span>D</span>
+      <span>I</span>
+      <span>N</span>
+      <span>G</span>
+    </div> 
+</div>
+<!-- preloader end -->
+<!-- header -->
+
+<!-- header end -->
+<section class="hero-section" style="background-image: url(assets/img/line-img.jpg);">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="hero-text sec-title-animation animation-style2">
+        <img src="assets/img/logo_white.png" alt="img" style="height:90px; margin:0px !important; ">
+        <br/><br/>
+          <h2 class="title-animation">Future Letter</h2>
+          <div class="d-flex listing">
+            <p class="text-white">Tell us where you are now, then hear from your future self.</p>
+          </div>  
+        </div>
+    
+      </div>
+      <div class="col-lg-5">
+        <form role="form" class="get-a-quote" id="future-letter-form" method="post" action="{{ url_for('submit') }}">
+          <img src="assets/img/fom-img.png" alt="img"> 
+            <h3>Future Letter Intake</h3>
+            <h6></h6>
+            {% if error %}
+            <p style="color:#b91c1c; margin-bottom:10px; font-weight:600;">{{ error }}</p>
+            {% endif %}
+
+            <div class="wizard-progress" aria-label="Form steps">
+              <span class="wizard-dot active" data-dot="0">1</span>
+              <span class="wizard-dot" data-dot="1">2</span>
+              <span class="wizard-dot" data-dot="2">3</span>
+              <span class="wizard-dot" data-dot="3">4</span>
+            </div>
+
+            <div class="wizard-step active" data-step="0">
+              <input type="email" name="email" placeholder="Your email address" required="" maxlength="180" value="{{ data.get('email', '') }}">
+              <input type="text" name="first_name" placeholder="What should we call you?" required="" maxlength="60" value="{{ data.get('first_name', '') }}">
+              <input type="number" name="age" placeholder="How old are you today?" required="" min="1" max="120" value="{{ data.get('age', '') }}">
+              <input type="text" name="role" placeholder="What do you do?" required="" maxlength="120" value="{{ data.get('role', '') }}">
+            </div>
+
+            <div class="wizard-step" data-step="1">
+              <p>Who's counting on you?</p>
+              <div class="d-flex align-items-center" style="gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+                <label><input type="checkbox" name="dependents" value="partner" {% if 'partner' in data.get('dependents', []) %}checked{% endif %}> Partner</label>
+                <label><input type="checkbox" name="dependents" value="kids" {% if 'kids' in data.get('dependents', []) %}checked{% endif %}> Kids</label>
+                <label><input type="checkbox" name="dependents" value="parents" {% if 'parents' in data.get('dependents', []) %}checked{% endif %}> Parents</label>
+                <label><input type="checkbox" name="dependents" value="siblings" {% if 'siblings' in data.get('dependents', []) %}checked{% endif %}> Siblings</label>
+                <label><input type="checkbox" name="dependents" value="no_one_yet" {% if 'no_one_yet' in data.get('dependents', []) %}checked{% endif %}> No one yet</label>
+              </div>
+
+              <input type="number" name="kids_count" placeholder="If kids, how many?" min="0" max="20" value="{{ data.get('kids_count', '') }}">
+              <input type="text" name="partner_name" placeholder="Partner name (optional)" maxlength="60" value="{{ data.get('partner_name', '') }}">
+            </div>
+
+            <div class="wizard-step" data-step="2">
+              <textarea name="current_weight" placeholder="What's one thing weighing on you right now? Be specific." required="" maxlength="400" style="width:100%; min-height:84px; margin-bottom:10px;">{{ data.get('current_weight', '') }}</textarea>
+              <p class="wizard-hint">1-2 sentences works best.</p>
+
+              <p>How far ahead do you want to hear from?</p>
+              <div class="d-flex align-items-center" style="gap:16px; margin-bottom:10px;">
+                  <label><input type="radio" name="horizon_years" value="10" {% if data.get('horizon_years', '10') == '10' %}checked{% endif %}> 10 years</label>
+                  <label><input type="radio" name="horizon_years" value="20" {% if data.get('horizon_years') == '20' %}checked{% endif %}> 20 years</label>
+              </div>
+            </div>
+
+            <div class="wizard-step" data-step="3">
+              <textarea name="success_vision" placeholder="Optional: If you've done right by them in 20 years, what does it look like?" maxlength="500" style="width:100%; min-height:84px;">{{ data.get('success_vision', '') }}</textarea>
+              <p class="wizard-hint">Optional deepener for a richer future letter.</p>
+            </div>
+
+            <div class="wizard-nav">
+              <button type="button" class="button btn btn-secondary" id="prev-step" style="display:none;">
+                <span><span>Previous</span></span>
+              </button>
+              <button type="button" class="button btn btn-next" id="next-step">
+                <span><span>Next</span></span>
+              </button>
+              <button type="button" class="button btn" id="submit-step" style="display:none;">
+                <span><span>Generate My Letter</span></span>
+              </button>
+            </div>
+            <p id="wizard-error" style="display:none; color:#b91c1c; font-size:13px; margin-top:8px;"></p>
+            <div id="submit-loader" class="submit-loader" aria-live="polite" aria-atomic="true">
+              <div class="submit-loader-row">
+                <div class="submit-spinner"></div>
+                <div>
+                  <div class="submit-loader-title">Writing your letter<span id="loader-dots">...</span></div>
+                  <div class="submit-loader-text" id="submit-loader-text">Saving your details securely.</div>
+                </div>
+              </div>
+            </div>
+            <div id="inline-thank-you" style="display:none; margin-top:10px; padding:14px; border:1px solid #a7f3d0; border-radius:10px; background:#ecfdf5;">
+              <h5 style="margin-bottom:6px;">Thank you, <span id="ty-first-name">there</span>.</h5>
+              <p style="margin-bottom:8px;">Your form has been submitted successfully.</p>
+              {% if is_admin %}
+              <p style="margin-bottom:0;"><a id="ty-entries-link" href="{{ url_for('entries') }}">View saved submissions</a></p>
+              {% endif %}
+            </div>
+            {% if is_admin %}
+            <p style="margin-top:10px;"><a href="{{ url_for('entries') }}">View saved submissions</a></p>
+            {% endif %}
+        </form> 
+      </div>
+    </div>
+  </div>
+  <ul class="shaps-img">
+    <li><img src="assets/img/shaps-4.png" alt="img"></li>
+    <li><img src="assets/img/shaps-4.png" alt="img"></li>
+    <li><img src="assets/img/shaps-1.png" alt="img"></li>
+    <li><img src="assets/img/shaps-2.png" alt="img"></li>
+    <li><img src="assets/img/shaps-3.png" alt="img"></li> 
+  </ul>
+</section> 
+
+<hr>
+
+
+
+
+<div id="scroll-percentage"><span id="scroll-percentage-value"></span></div>
+<!-- jQuery -->
+<script src="assets/js/jquery-3.6.0.min.js"></script> 
+ <script src="assets/js/bootstrap.min.js"></script>  
+<script src="assets/js/jquery.fancybox.min.js"></script>
+<script src="assets/js/splitText.js"></script>
+<script src="assets/js/gsap.js"></script> 
+<script src="assets/js/scrolltrigger.js"></script> 
+<script src="assets/js/custom.js"></script>  
+<script src="assets/js/sweetalert.min.js"></script>
+<script src="assets/js/contact.js"></script> 
+<script>
+  (function () {
+    const form = document.getElementById("future-letter-form");
+    if (!form) return;
+
+    const steps = Array.from(form.querySelectorAll(".wizard-step"));
+    const dots = Array.from(form.querySelectorAll(".wizard-dot"));
+    const prevBtn = document.getElementById("prev-step");
+    const nextBtn = document.getElementById("next-step");
+    const submitBtn = document.getElementById("submit-step");
+    const wizardError = document.getElementById("wizard-error");
+    const submitLoader = document.getElementById("submit-loader");
+    const submitLoaderText = document.getElementById("submit-loader-text");
+    const loaderDots = document.getElementById("loader-dots");
+    const thankYouWrap = document.getElementById("inline-thank-you");
+    const thankYouName = document.getElementById("ty-first-name");
+    const thankYouLink = document.getElementById("ty-entries-link");
+    let currentStep = 0;
+    let loaderMessageTimer = null;
+    let loaderDotsTimer = null;
+
+    const loaderMessages = [
+      "Saving your details securely.",
+      "Shaping your future timeline.",
+      "Crafting a personal LifeVest letter.",
+      "Finalizing your recommendations."
+    ];
+
+    function startSubmitLoader() {
+      if (submitLoader) {
+        submitLoader.style.display = "block";
+      }
+      let messageIndex = 0;
+      if (submitLoaderText) {
+        submitLoaderText.textContent = loaderMessages[messageIndex];
+      }
+      if (loaderDots) {
+        loaderDots.textContent = ".";
+      }
+      if (loaderMessageTimer) clearInterval(loaderMessageTimer);
+      if (loaderDotsTimer) clearInterval(loaderDotsTimer);
+
+      loaderMessageTimer = setInterval(function () {
+        messageIndex = (messageIndex + 1) % loaderMessages.length;
+        if (submitLoaderText) {
+          submitLoaderText.textContent = loaderMessages[messageIndex];
+        }
+      }, 1800);
+
+      let dots = 1;
+      loaderDotsTimer = setInterval(function () {
+        dots = dots % 3 + 1;
+        if (loaderDots) {
+          loaderDots.textContent = ".".repeat(dots);
+        }
+      }, 400);
+    }
+
+    function stopSubmitLoader() {
+      if (submitLoader) {
+        submitLoader.style.display = "none";
+      }
+      if (loaderMessageTimer) {
+        clearInterval(loaderMessageTimer);
+        loaderMessageTimer = null;
+      }
+      if (loaderDotsTimer) {
+        clearInterval(loaderDotsTimer);
+        loaderDotsTimer = null;
+      }
+    }
+
+    form.setAttribute("novalidate", "novalidate");
+
+    function showStep(index) {
+      currentStep = Math.max(0, Math.min(index, steps.length - 1));
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === currentStep);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i <= currentStep);
+      });
+
+      prevBtn.style.display = currentStep === 0 ? "none" : "inline-flex";
+      nextBtn.style.display = currentStep === steps.length - 1 ? "none" : "inline-flex";
+      submitBtn.style.display = currentStep === steps.length - 1 ? "inline-flex" : "none";
+    }
+
+    function validateStep(index) {
+      const firstName = form.querySelector('input[name="first_name"]');
+      const email = form.querySelector('input[name="email"]');
+      const age = form.querySelector('input[name="age"]');
+      const role = form.querySelector('input[name="role"]');
+      const kids = form.querySelector('input[name="dependents"][value="kids"]');
+      const kidsCount = form.querySelector('input[name="kids_count"]');
+      const currentWeight = form.querySelector('textarea[name="current_weight"]');
+      const horizon = form.querySelectorAll('input[name="horizon_years"]');
+
+      if (index === 0) {
+        if (!email.value.trim()) return email;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        if (!validEmail) return email;
+        if (!firstName.value.trim()) return firstName;
+        if (!age.value.trim()) return age;
+        const ageInt = parseInt(age.value, 10);
+        if (Number.isNaN(ageInt) || ageInt < 1 || ageInt > 120) return age;
+        if (!role.value.trim()) return role;
+      }
+
+      if (index === 1) {
+        if (kids.checked) {
+          const count = parseInt(kidsCount.value, 10);
+          if (Number.isNaN(count) || count < 1) return kidsCount;
+        }
+      }
+
+      if (index === 2) {
+        if (!currentWeight.value.trim()) return currentWeight;
+        const hasHorizon = Array.from(horizon).some((radio) => radio.checked);
+        if (!hasHorizon) return horizon[0];
+      }
+
+      return null;
+    }
+
+    function validateAllSteps() {
+      if (wizardError) {
+        wizardError.style.display = "none";
+        wizardError.textContent = "";
+      }
+      for (let i = 0; i < steps.length; i++) {
+        const invalidField = validateStep(i);
+        if (invalidField) {
+          showStep(i);
+          invalidField.focus();
+          if (wizardError) {
+            wizardError.textContent = "Please complete all required fields before submitting.";
+            wizardError.style.display = "block";
+          }
+          return false;
+        }
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener("click", function () {
+      const invalidField = validateStep(currentStep);
+      if (invalidField) {
+        invalidField.focus();
+        return;
+      }
+      showStep(currentStep + 1);
+    });
+
+    prevBtn.addEventListener("click", function () {
+      showStep(currentStep - 1);
+    });
+
+    async function submitFormAjax() {
+      if (!validateAllSteps()) return;
+      if (wizardError) {
+        wizardError.style.display = "none";
+        wizardError.textContent = "";
+      }
+
+      if (window.location.protocol === "file:") {
+        if (wizardError) {
+          wizardError.textContent = "Open this page through Flask at http://127.0.0.1:5000/ (not as a local file).";
+          wizardError.style.display = "block";
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.querySelector("span span").textContent = "Submitting...";
+      startSubmitLoader();
+
+      try {
+        let submitUrl = form.getAttribute("action") || "/submit";
+        if (submitUrl.includes("{") && submitUrl.includes("}")) {
+          submitUrl = "/submit";
+        }
+        submitUrl = new URL(submitUrl, window.location.origin).toString();
+
+        const response = await fetch(submitUrl, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            "X-Requested-With": "XMLHttpRequest",
+            "Accept": "application/json"
+          },
+          credentials: "same-origin"
+        });
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("Server returned an unexpected response. Please refresh and try again.");
+        }
+        const payload = await response.json();
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || "Submission failed. Please try again.");
+        }
+
+        if (thankYouName) {
+          thankYouName.textContent = payload.first_name || "there";
+        }
+        if (thankYouLink && payload.entries_url) {
+          thankYouLink.setAttribute("href", payload.entries_url);
+        }
+
+        steps.forEach((step) => step.style.display = "none");
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "none";
+        dots.forEach((dot) => dot.style.display = "none");
+        if (thankYouWrap) {
+          thankYouWrap.style.display = "block";
+        }
+        stopSubmitLoader();
+      } catch (err) {
+        stopSubmitLoader();
+        if (wizardError) {
+          const message = err && err.message ? err.message : "Submission failed. Please try again.";
+          wizardError.textContent = message;
+          wizardError.style.display = "block";
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.querySelector("span span").textContent = "Generate My Letter";
+      }
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitFormAjax();
+    });
+
+    submitBtn.addEventListener("click", function () {
+      submitFormAjax();
+    });
+
+    showStep(0);
+  })();
+</script>
+</body>
